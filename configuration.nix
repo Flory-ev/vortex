@@ -3,9 +3,9 @@
   boot.loader = {
     efi.canTouchEfiVariables = true;
     systemd-boot = {
-      enable = true;
       configurationLimit = 10;
       consoleMode = "max";
+      enable = true;
     };
     timeout = 1;
   };
@@ -80,7 +80,7 @@
       alsa = {
         enable = true;
         support32Bit = true;
-      }
+      };
       enable = true;
       pulse.enable = true;
     };
