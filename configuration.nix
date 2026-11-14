@@ -1,15 +1,13 @@
 { config, pkgs, ... }:
 {
-  boot = {
-    loader = {
-      efi.canTouchEfiVariables = true;
-      systemd-boot = {
-        configurationLimit = 10;
-        consoleMode = "max";
-        enable = true;
-      };
-      timeout = 1;
+  boot.loader = {
+    efi.canTouchEfiVariables = true;
+    systemd-boot = {
+      enable = true;
+      configurationLimit = 10;
+      consoleMode = "max";
     };
+    timeout = 1;
   };
 
   hardware.nvidia = {
@@ -53,6 +51,7 @@
       };
       enable = true;
     };
+    localsend.enable = true;
     nh = {
       clean = {
         enable = true;
@@ -67,20 +66,6 @@
   };
 
   security = {
-    pam.loginLimits = [
-      {
-        domain = "@audio";
-        item = "memlock";
-        type = "-";
-        value = "unlimited";
-      }
-      {
-        domain = "@audio";
-        item = "rtprio";
-        type = "-";
-        value = "99";
-      }
-    ];
     rtkit.enable = true;
     sudo-rs.enable = true;
   };
@@ -92,7 +77,10 @@
     fstrim.enable = true;
     fwupd.enable = true;
     pipewire = {
-      alsa.enable = true;
+      alsa = {
+        enable = true;
+        support32Bit = true;
+      }
       enable = true;
       pulse.enable = true;
     };
@@ -112,13 +100,13 @@
     ];
     isNormalUser = true;
     packages = with pkgs; [
-      ardour
       bitwarden-desktop
       bottles
       burpsuite
-      peazip
+      reaper
       signal-desktop
       spotify
+      surge-xt
       telegram-desktop
       tutanota-desktop
       zed-editor
