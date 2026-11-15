@@ -2,11 +2,7 @@
 {
   boot.loader = {
     efi.canTouchEfiVariables = true;
-    systemd-boot = {
-      configurationLimit = 10;
-      consoleMode = "max";
-      enable = true;
-    };
+    systemd-boot.enable = true;
     timeout = 1;
   };
 
@@ -100,6 +96,7 @@
     ];
     isNormalUser = true;
     packages = with pkgs; [
+      ardour
       bitwarden-desktop
       bottles
       burpsuite
