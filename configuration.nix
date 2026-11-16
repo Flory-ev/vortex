@@ -2,9 +2,14 @@
 {
   boot.loader = {
     efi.canTouchEfiVariables = true;
-    systemd-boot.enable = true;
+    systemd-boot = {
+      consoleMode = "max";
+      enable = true;
+    };
     timeout = 1;
   };
+
+  documentation.enable = false;
 
   hardware.nvidia = {
     modesetting.enable = true;
