@@ -101,14 +101,11 @@
     ];
     isNormalUser = true;
     packages = with pkgs; [
-      ardour
       bitwarden-desktop
       bottles
       burpsuite
-      reaper
       signal-desktop
       spotify
-      surge-xt
       telegram-desktop
       tutanota-desktop
       zed-editor
