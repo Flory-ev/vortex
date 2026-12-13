@@ -101,9 +101,13 @@
     ];
     isNormalUser = true;
     packages = with pkgs; [
+      ardour
       bitwarden-desktop
       bottles
+      bitwig-studio
       burpsuite
+      lsp-plugins
+      reaper
       signal-desktop
       spotify
       telegram-desktop
