@@ -104,12 +104,12 @@
       ardour
       bitwarden-desktop
       bottles
-      bitwig-studio
       burpsuite
       lsp-plugins
       reaper
       signal-desktop
       spotify
+      surge-xt
       telegram-desktop
       tutanota-desktop
       zed-editor
